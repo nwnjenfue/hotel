@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f6f2">
+  <meta name="description" content="Hotel One — система управления гостиницей, номерами, клиентами, бронированиями и платежами.">
+  <title>Hotel One — управление гостиницей</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Hotel One — главная">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="3" y="3" width="34" height="34" rx="11" fill="currentColor" opacity=".12"/><path d="M12 29V11h4v7h8v-7h4v18h-4v-7h-8v7h-4Z" fill="currentColor"/><path d="M9 32h22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <span class="brand-copy"><strong>hotel<span>one</span></strong><small>MANAGEMENT SUITE</small></span>
+      </a>
+      <button class="property-switch" data-action="hotel-settings" type="button">
+        <span class="property-avatar">H</span><span class="property-copy"><strong id="sidebar-hotel-name">Hotel One Astana</strong><small>Настройки гостиницы</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="nav-label">УПРАВЛЕНИЕ</div>
+      <nav class="main-nav" aria-label="Главная навигация">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span>Обзор</span></button>
+        <button class="nav-item" data-view="rooms"><span class="nav-icon">▦</span><span>Номера</span><span class="nav-count" id="nav-rooms-count">0</span></button>
+        <button class="nav-item" data-view="bookings"><span class="nav-icon">▣</span><span>Бронирования</span><span class="nav-count" id="nav-bookings-count">0</span></button>
+        <button class="nav-item" data-view="clients"><span class="nav-icon">♙</span><span>Клиенты</span><span class="nav-count" id="nav-clients-count">0</span></button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">▥</span><span>Аналитика</span></button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Настройки</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-help"><div class="help-icon">?</div><strong>Центр помощи</strong><p>Инструкция по основным операциям и возможностям системы.</p><button class="help-link" data-action="help">Открыть инструкцию ↗</button></div>
+      <div class="sidebar-footer"><div class="profile-avatar">А</div><div class="profile-copy"><strong>Администратор</strong><small>Локальный режим</small></div><button class="more-button" data-action="export-json" title="Скачать резервную копию" aria-label="Скачать резервную копию">↓</button></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="mobile-menu" id="mobile-menu" aria-label="Открыть меню">☰</button><div class="breadcrumb"><span>Hotel One</span><i>/</i><strong id="breadcrumb-current">Обзор</strong></div></div>
+        <div class="topbar-right"><div class="top-date"><span class="date-dot"></span><span id="current-date">Сегодня</span></div><button class="icon-button notification-button" data-action="notifications" aria-label="Уведомления" title="Уведомления">♧<b id="notification-dot"></b></button><div class="top-avatar" title="Администратор">А</div></div>
+      </header>
+      <div class="page-wrap" id="page-content" tabindex="-1"></div>
+      <footer class="page-footer"><span>© 2026 Hotel One Management</span><span>Учебная информационная система <i>•</i> Версия 2.1</span></footer>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-check">✓</span><span id="toast-message">Готово</span></div>
+  <script src="app.js"></script>
+</body>
+</html>
